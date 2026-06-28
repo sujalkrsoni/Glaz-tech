@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Light Theme Variables */
+:root {
+  --foreground: #0f172a;
+  --background: #ffffff;
+
+  --black-icon: #0f172a;
+  --primary-color: #0891b2;
+  --secondary-color: #0f172a;
+
+  --white-bg: #ffffff;
+  --light-white-bg: #f5f6fa;
+  --light-white-color: #64748b;
+
+  --font-lato: "Lato", sans-serif;
+  --scrollbar-bg: #f0f0f0;
+  --scrollbar-thumb: #0891b2;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+}
+
+html {
+  scrollbar-width: thin;
+  /* For Firefox - show only thumb */
+  scrollbar-color: #0891b2 #ffffff;
+  /* Thumb in cyan, track in white (matches background) */
+}
+
+/* Scrollbar Styles for WebKit Browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 10px;
+  /* Width of the scrollbar */
+}
+
+::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+  /* Hide scroll buttons completely */
+}
+
+::-webkit-scrollbar-button:start:increment,
+::-webkit-scrollbar-button:end:decrement {
+  width: 0;
+  height: 0;
+  display: none;
+  /* Hide top and bottom arrow buttons */
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+  /* Match light mode background */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0891b2;
+  /* Cyan color */
+  border-radius: 50px;
+  /* Fully rounded corners */
+  border: 2px solid transparent;
+  /* Creates space around the thumb */
+  background-clip: content-box;
+  /* Makes border work with gradient */
+  transition: all 0.3s ease;
+  /* Smooth transition on all properties */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+  /* Lighter cyan on hover */
+}
+
+/* Firefox Scrollbar Thumb Styling */
+::-moz-scrollbar-thumb {
+  background: #0891b2;
+  border-radius: 50px;
+  border: 2px solid transparent;
+}
+
+::-moz-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
+.max-w-9xl {
+  max-width: 1920px;
+}
+
+.max-w-9xl {
+  max-width: 2560px;
+}
+
+.max-w-10xl {
+  max-width: 3840px;
+}
+/* Dark Theme Variables */
+.dark {
+  --foreground: #ffffff;
+  --background: #2e2e2e;
+
+  --black-icon: #a5a5a6;
+  --primary-color: #1d1d20;
+  --secondary-color: #343437;
+
+  --white-bg: #1d1d20;
+  --light-white-bg: #343437;
+  --light-white-color: #8e9bb3;
+
+  --scrollbar-bg: #2e2e2e;
+  --scrollbar-thumb: #a8b6e2;
+}
+
+/* Dark Theme Overrides */
+.dark html {
+  scrollbar-color: #0891b2 #2e2e2e;
+  /* Thumb in cyan, track matches dark background */
+}
+
+.dark body {
+  color: var(--foreground);
+  background-color: var(--background);
+}
+
+.dark ::-webkit-scrollbar {
+  width: 10px;
+}
+
+.dark ::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.dark ::-webkit-scrollbar-button:start:increment,
+.dark ::-webkit-scrollbar-button:end:decrement {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #2e2e2e;
+  /* Match dark mode background */
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #0891b2;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: all 0.3s ease;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
+
+/* Scrollbar Hiding for Specific Elements */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Alternative scrollbar-hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari and Opera */
+}
+
+/* Shimmer Animation for Skeleton Loaders */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background-size: 200% 100%;
+}
+
+/* required '*' sign */
+.required:after {
+  content: " *";
+  color: red;
+}
+
+/* button primary */
+
+.left-26 {
+  left: 6.5rem;
+}
