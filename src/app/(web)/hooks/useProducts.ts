@@ -34,7 +34,7 @@ interface UseProductsState {
   error: string | null;
 }
 
-const BASEURL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASEURL = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 export function useProducts() {
   const [state, setState] = useState<UseProductsState>({
@@ -50,7 +50,7 @@ export function useProducts() {
         setState((prev) => ({ ...prev, loading: true, error: null }));
 
         // Fetch all products
-        const productsUrl = `${BASEURL}api/product/public/all`;
+        const productsUrl = `${BASEURL}/api/product/public/all`;
         const productsResponse = await fetch(productsUrl, {
           method: "GET",
           headers: {
@@ -74,7 +74,7 @@ export function useProducts() {
         }
 
         // Fetch all categories
-        const categoriesUrl = `${BASEURL}api/productcategory/public/list`;
+        const categoriesUrl = `${BASEURL}/api/productcategory/public/list`;
         const categoriesResponse = await fetch(categoriesUrl, {
           method: "GET",
           headers: {

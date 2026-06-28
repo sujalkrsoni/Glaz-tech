@@ -16,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`relative antialiased font-sans flex flex-col min-h-screen`}>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning className={`relative antialiased font-sans flex flex-col min-h-screen`}>
         <AuthProvider>
           {children}
           <div id="modal-root"></div>

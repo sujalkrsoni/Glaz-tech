@@ -16,7 +16,7 @@ interface UsePrivacyPolicyState {
   error: string | null;
 }
 
-const BASEURL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASEURL = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 export function usePrivacyPolicy() {
   const [state, setState] = useState<UsePrivacyPolicyState>({
@@ -30,7 +30,7 @@ export function usePrivacyPolicy() {
       try {
         setState((prev) => ({ ...prev, loading: true, error: null }));
 
-        const url = `${BASEURL}api/privacy-policy/public`;
+        const url = `${BASEURL}/api/privacy-policy/public`;
         const response = await fetch(url, {
           method: "GET",
           headers: {

@@ -33,7 +33,7 @@ interface UseCategoryDetailState {
   error: string | null;
 }
 
-const BASEURL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASEURL = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 export function useCategoryDetail(slug: string) {
   const [state, setState] = useState<UseCategoryDetailState>({
@@ -51,7 +51,7 @@ export function useCategoryDetail(slug: string) {
         setState((prev) => ({ ...prev, loading: true, error: null }));
 
         // Fetch category by slug
-        const categoryUrl = `${BASEURL}api/productcategory/public/${slug}`;
+        const categoryUrl = `${BASEURL}/api/productcategory/public/${slug}`;
         const categoryResponse = await fetch(categoryUrl, {
           method: "GET",
           headers: {
@@ -71,7 +71,7 @@ export function useCategoryDetail(slug: string) {
         }
 
         // Fetch products by category ID
-        const productsUrl = `${BASEURL}api/product/public/category/${category._id}`;
+        const productsUrl = `${BASEURL}/api/product/public/category/${category._id}`;
         const productsResponse = await fetch(productsUrl, {
           method: "GET",
           headers: {

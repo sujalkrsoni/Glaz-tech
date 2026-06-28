@@ -17,7 +17,7 @@ interface UseBlogsState {
   error: string | null;
 }
 
-const BASEURL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASEURL = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 export function useBlogs() {
   const [state, setState] = useState<UseBlogsState>({
@@ -31,7 +31,7 @@ export function useBlogs() {
       try {
         setState((prev) => ({ ...prev, loading: true, error: null }));
 
-        const url = `${BASEURL}api/blog/public/list`;
+        const url = `${BASEURL}/api/blog/public/list`;
         const response = await fetch(url, {
           method: "GET",
           headers: {

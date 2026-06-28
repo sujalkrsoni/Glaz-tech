@@ -16,7 +16,7 @@ interface UseCategoriesState {
   error: string | null;
 }
 
-const BASEURL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASEURL = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 export function useCategories() {
   const [state, setState] = useState<UseCategoriesState>({
@@ -30,7 +30,7 @@ export function useCategories() {
       try {
         setState((prev) => ({ ...prev, loading: true, error: null }));
         
-        const url = `${BASEURL}api/productcategory/public/list`;
+        const url = `${BASEURL}/api/productcategory/public/list`;
         const response = await fetch(url, {
           method: "GET",
           headers: {

@@ -38,7 +38,7 @@ interface UseProductDetailState {
   error: string | null;
 }
 
-const BASEURL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASEURL = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 export function useProductDetail(slug: string) {
   const [state, setState] = useState<UseProductDetailState>({
@@ -56,7 +56,7 @@ export function useProductDetail(slug: string) {
         setState((prev) => ({ ...prev, loading: true, error: null }));
 
         // Fetch product by slug
-        const productUrl = `${BASEURL}api/product/public/slug/${slug}`;
+        const productUrl = `${BASEURL}/api/product/public/slug/${slug}`;
         const productResponse = await fetch(productUrl, {
           method: "GET",
           headers: {
@@ -78,7 +78,7 @@ export function useProductDetail(slug: string) {
         // Fetch related products (same category)
         let relatedProducts: ProductData[] = [];
         if (product.category?._id) {
-          const relatedUrl = `${BASEURL}api/product/public/category/${product.category._id}`;
+          const relatedUrl = `${BASEURL}/api/product/public/category/${product.category._id}`;
           const relatedResponse = await fetch(relatedUrl, {
             method: "GET",
             headers: {

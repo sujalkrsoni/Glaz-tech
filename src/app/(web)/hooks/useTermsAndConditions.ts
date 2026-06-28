@@ -16,7 +16,7 @@ interface UseTermsState {
   error: string | null;
 }
 
-const BASEURL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASEURL = (process.env.NEXT_PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 export function useTermsAndConditions() {
   const [state, setState] = useState<UseTermsState>({
@@ -30,7 +30,7 @@ export function useTermsAndConditions() {
       try {
         setState((prev) => ({ ...prev, loading: true, error: null }));
 
-        const url = `${BASEURL}api/terms/public`;
+        const url = `${BASEURL}/api/terms/public`;
         const response = await fetch(url, {
           method: "GET",
           headers: {
